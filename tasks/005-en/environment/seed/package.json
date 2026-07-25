@@ -1,0 +1,9 @@
+{
+  "name": "task-005-root",
+  "version": "0.0.1",
+  "private": false,
+  "packageManager": "pnpm@9.15.4",
+  "devDependencies": {
+    "turbo": "2.3.3"
+  }
+}

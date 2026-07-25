@@ -5,30 +5,29 @@ description = "Chinese-language slice of Terminal-Bench for evaluating LLM codin
 authors = [{ name = "ychenfen" }]
 license = { text = "Apache-2.0" }
 readme = "README.md"
-requires-python = ">=3.10"
-dependencies = [
-  "pydantic>=2.6",
-  "PyYAML>=6.0",
-  "rich>=13.7",
-]
+requires-python = ">=3.12,<3.13"
+dependencies = []
 
 [project.optional-dependencies]
-dev = ["ruff>=0.4", "black>=24.0", "pytest>=8", "pre-commit>=3.7"]
+dev = ["ruff==0.6.9", "black==24.10.0", "pytest==8.3.3"]
 
 [project.scripts]
-tbcn = "scripts.run:main"
+tbcn = "scripts.tbcn:main"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
+[tool.setuptools]
+packages = ["scripts"]
+
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
 
 [tool.black]
 line-length = 100
-target-version = ["py310"]
+target-version = ["py312"]

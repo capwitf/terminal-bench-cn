@@ -1,0 +1,9 @@
+{
+  "name": "task-003-app",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "eslint": "9.16.0"
+  }
+}

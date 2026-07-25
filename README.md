@@ -1,78 +1,47 @@
-# terminal-bench-cn
+# Terminal-Bench-CN
 
-> A Chinese-language extension of [Terminal-Bench](https://github.com/laude-institute/terminal-bench) that evaluates LLM coding agents on real-world tasks given in Chinese instructions.
+Terminal-Bench-CN v0.1 is a five-task bilingual coding-agent benchmark built as 10 Harbor 0.19.0 task packages. Each logical task has one Chinese and one English instruction over the same image, verifier, oracle solution, timeout, resources, and network policy.
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
-[![Tasks](https://img.shields.io/badge/tasks-5%20%E2%86%92%20100-orange.svg)](tasks/)
+The authoritative packages are:
 
-## Why
+| Logical task | Chinese | English | Domain |
+|---|---|---|---|
+| 001 | tasks/001-zh | tasks/001-en | offline Python tooling |
+| 002 | tasks/002-zh | tasks/002-en | UTF-8 BOM repair |
+| 003 | tasks/003-zh | tasks/003-en | ESLint 9 flat config |
+| 004 | tasks/004-zh | tasks/004-en | Django soft deletion |
+| 005 | tasks/005-zh | tasks/005-en | pnpm workspace and Turbo |
 
-Existing coding-agent benchmarks (SWE-bench, Terminal-Bench, AgentBench) are almost exclusively English. But:
+The execution contract, pinned Harbor commit, exact CLI/model values, Docker host requirements, data redaction rules, and commands are in docs/EXECUTION_CONTRACT.md. The old tasks/001 through tasks/005 layout and harbor_tasks staging directory are retired and never used by tbcn or CI.
 
-1. ~25 % of professional developers worldwide read instructions in Chinese first.
-2. Chinese task prompts surface different agent failures (mixed-script paths, translated error messages, CJK file names, full-width punctuation).
-3. Industry adoption in China lags partly because no public benchmark certifies that an agent can follow Chinese tickets faithfully.
+## Local checks
 
-`terminal-bench-cn` provides a translated + culturally adapted slice that shares Terminal-Bench's task harness so existing agents (Claude Code, Codex CLI, OpenHands, SWE-Agent, Aider) can be plugged in with one config change.
+Install with Python 3.12:
 
-## Tasks (v0.1)
+  uv sync --locked --extra dev
 
-| ID  | Difficulty | Task | Source domain |
-|-----|------------|------|---------------|
-| 001 | easy | 在新建的 Python 项目里加上 ruff + black 并跑通 pre-commit | DevOps |
-| 002 | easy | 修复一个 utf-8 BOM 导致的导入失败 | Encoding edge case |
-| 003 | medium | 把 npm 项目的 ESLint 配置从 `.eslintrc` 迁到 `eslint.config.js`（flat config） | JS toolchain |
-| 004 | medium | 在已有 Django 项目加一个软删除 mixin 并补迁移脚本 | Web backend |
-| 005 | hard | 给一个 monorepo 写 pnpm workspace 重构脚本 + Turborepo 缓存 | Monorepo |
+Validate structure and paired invariants:
 
-Each task is a directory under `tasks/` containing:
-```
-tasks/<id>/
-  ├── instruction.zh.md     # The Chinese ticket the agent reads
-  ├── instruction.en.md     # English mirror for cross-lingual analysis
-  ├── docker/Dockerfile     # Hermetic environment
-  ├── tests/                # pytest / shell tests that score 0/1
-  └── solution.example.sh   # Reference solution (held out from agent)
-```
+  python -m scripts.check_tasks tasks
 
-## Quick start
+Preview the deterministic 50-cell schedule without Harbor or model calls:
 
-```bash
-git clone https://github.com/ychenfen/terminal-bench-cn.git
-cd terminal-bench-cn
-pip install -e .
+  python -m scripts.tbcn run --dry-run --language both --repetitions 5 --seed 20260717
 
-# Run all tasks against an agent (claude-code is built-in)
-tbcn run --agent claude-code --tasks all
+On an Ubuntu Docker host, run the no-model Harbor checks:
 
-# Run one task and stream logs
-tbcn run --agent claude-code --tasks 003 --verbose
-```
+  python -m scripts.harbor_verify
 
-## Roadmap
+Run the v0.1 evaluation after Codex login and host preflight:
 
-- [x] v0.1 — 5 hand-written tasks, harness wired to Terminal-Bench upstream
-- [ ] v0.2 — 25 tasks, cross-lingual delta analysis script
-- [ ] v0.3 — 100 tasks, public leaderboard via GitHub Pages
-- [ ] v1.0 — Submit dataset paper to NeurIPS Datasets & Benchmarks 2026
+  tbcn run --language both --repetitions 5 --seed 20260717 --run-id v0.1-first-50
 
-## Citing
+Every real run creates a non-overwritable results/<run-id>/ directory. The analysis command consumes only its trials.jsonl:
 
-If you use `terminal-bench-cn` in research, please cite (preprint coming soon):
+  python -m scripts.analysis results/<run-id>/trials.jsonl --out-dir results/<run-id>
 
-```bibtex
-@misc{terminal-bench-cn-2026,
-  title = {Terminal-Bench-CN: A Chinese-Language Slice for Evaluating Coding Agents},
-  author = {ychenfen},
-  year = {2026},
-  url = {https://github.com/ychenfen/terminal-bench-cn},
-  note = {Preprint}
-}
-```
+The analyzer reports per-language task pass rates, macro Chinese-minus-English difference, micro pass rate, runtime and failure counts, and a stratified bootstrap interval scoped only to this fixed five-task benchmark.
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE). Task instructions are CC-BY-4.0; reference solutions are also Apache-2.0.
-
-Built with care on top of the excellent [Terminal-Bench](https://github.com/laude-institute/terminal-bench) project.
+Apache-2.0. Task instructions and task packages are released with the repository.

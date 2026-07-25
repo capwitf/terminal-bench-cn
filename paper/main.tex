@@ -24,10 +24,10 @@ We introduce Terminal-Bench-CN, a Chinese-language extension of Terminal-Bench
 that evaluates coding agents on hermetic, dockerised tasks where the natural-language
 ticket is delivered in Chinese. Each task ships a parallel English mirror, enabling
 the first systematic study of cross-lingual deltas in coding-agent performance.
-On v0.1 (5 tasks), we observe that frontier agents achieve XX\% pass-rate on
-English tickets but YY\% on the Chinese ones — a ZZ-point gap concentrated in
-encoding, path-handling and instruction-following failure modes. We release the
-benchmark, the evaluation harness, and a cross-lingual delta analyzer at
+We release the benchmark, the evaluation harness, and a structured analyzer.
+The paper build requires a complete v0.1 result set generated from
+trials.jsonl; it intentionally fails before those results are available. The
+release materials are available at
 \url{https://github.com/ychenfen/terminal-bench-cn}.
 \end{abstract}
 
@@ -35,7 +35,7 @@ benchmark, the evaluation harness, and a cross-lingual delta analyzer at
 % Motivation: Chinese is the primary work language for ~25\% of professional
 % developers; existing coding-agent benchmarks (SWE-bench, Terminal-Bench,
 % AgentBench) are English-only; translating prompts surfaces non-trivial failures.
-\input{figs/leaderboard}
+\input{figs/results_table}
 
 \section{Related Work}
 % Coding-agent benchmarks: SWE-bench (Jimenez et al.), Terminal-Bench
@@ -57,17 +57,14 @@ defined by:
 \section{Method}
 We run each agent under each language with $N=5$ samples per cell. Task scores
 are 0/1 hermetic test pass; agent scores are micro-averaged across tasks.
-We report cross-lingual delta $\Delta=p_{\rm zh}-p_{\rm en}$ with a 95\% Wilson interval
-and bucket failure logs into a coarse 8-class taxonomy
-(encoding, path/filename, dependency install, test assertion, config format,
-agent gave up, ran out of steps, nuclear bypass).
+We report cross-lingual delta $\Delta=p_{\rm zh}-p_{\rm en}$ with a stratified
+bootstrap interval. This interval describes rollout uncertainty only on the
+fixed five-task benchmark, not general language capability.
 
-\input{figs/delta_table}
+\input{figs/failure_table}
 
 \section{Results}
-% Filled in by `make figures` from logs/cross_lingual_delta.json
-% Discussion of patterns: encoding tasks dominate the zh-only failures;
-% nuclear-bypass attempts higher on Chinese?
+\input{figs/results}
 
 \section{Limitations and Future Work}
 v0.1 is small. v0.2 will scale to 25 tasks and add traditional Chinese (zh-Hant);

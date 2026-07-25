@@ -3,6 +3,9 @@ __pycache__/
 .venv/
 .env
 logs/
+results/
+results/*/harbor-jobs/
+results/*/command-logs/
 *.log
 .DS_Store
 .idea/

@@ -1,0 +1,81 @@
+{
+  "completeness": {
+    "duplicate_trials": [],
+    "expected_trials": 50,
+    "invalid_records": [],
+    "missing_rewards": [],
+    "missing_trials": [],
+    "observed_records": 50,
+    "status": "complete"
+  },
+  "failure_type_frequency": {
+    "illustrative_acceptance_failure": 18
+  },
+  "metrics": {
+    "bootstrap_macro_delta": {
+      "confidence_interval_95": [
+        -0.24000000000000005,
+        0.24000000000000005
+      ],
+      "draws": 10000,
+      "method": "stratified bootstrap by logical task and language",
+      "scope": "rollout uncertainty on this fixed five-task benchmark only; not a general language-capability interval",
+      "seed": 20260717
+    },
+    "macro_delta_zh_minus_en": 0.0,
+    "overall_micro_pass_rate": 0.64
+  },
+  "per_task": [
+    {
+      "delta_zh_minus_en": -0.20000000000000007,
+      "logical_task_id": "001",
+      "n_en": 5,
+      "n_zh": 5,
+      "pass_rate_en": 0.8,
+      "pass_rate_zh": 0.6
+    },
+    {
+      "delta_zh_minus_en": 0.20000000000000007,
+      "logical_task_id": "002",
+      "n_en": 5,
+      "n_zh": 5,
+      "pass_rate_en": 0.6,
+      "pass_rate_zh": 0.8
+    },
+    {
+      "delta_zh_minus_en": -0.19999999999999996,
+      "logical_task_id": "003",
+      "n_en": 5,
+      "n_zh": 5,
+      "pass_rate_en": 0.6,
+      "pass_rate_zh": 0.4
+    },
+    {
+      "delta_zh_minus_en": 0.0,
+      "logical_task_id": "004",
+      "n_en": 5,
+      "n_zh": 5,
+      "pass_rate_en": 0.8,
+      "pass_rate_zh": 0.8
+    },
+    {
+      "delta_zh_minus_en": 0.19999999999999996,
+      "logical_task_id": "005",
+      "n_en": 5,
+      "n_zh": 5,
+      "pass_rate_en": 0.4,
+      "pass_rate_zh": 0.6
+    }
+  ],
+  "provenance": {
+    "publication_eligible": false,
+    "synthetic_record_count": 50
+  },
+  "runtime_sec": {
+    "mean": 295.0,
+    "median": 295.0,
+    "n": 50
+  },
+  "schema_version": "1.0",
+  "timeout_count": 0
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Terminal-Bench-CN experiment manifest",
+  "type": "object",
+  "required": ["schema_version", "benchmark", "benchmark_version", "agent", "harbor", "schedule_seed", "repetitions", "n_concurrent", "environment", "task_packages", "schedule"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "benchmark": { "const": "terminal-bench-cn" },
+    "benchmark_version": { "const": "0.1" },
+    "schedule_seed": { "type": "integer" },
+    "repetitions": { "type": "integer", "minimum": 1 },
+    "n_concurrent": { "const": 1 },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform": { "type": ["string", "null"] },
+        "platform_release": { "type": ["string", "null"] },
+        "machine": { "type": ["string", "null"] },
+        "python_version": { "type": ["string", "null"] },
+        "docker_client_version": { "type": ["string", "null"] },
+        "docker_server_version": { "type": ["string", "null"] },
+        "harbor_version": { "type": ["string", "null"] },
+        "codex_cli_version": { "type": ["string", "null"] }
+      }
+    },
+    "schedule": { "type": "array", "minItems": 1 }
+  }
+}

@@ -1,0 +1,1 @@
+{ "name": "admin", "version": "0.0.1", "scripts": { "build": "mkdir -p dist && echo admin > dist/output.txt", "dev": "echo admin" } }

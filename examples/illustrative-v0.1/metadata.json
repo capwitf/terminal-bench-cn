@@ -1,0 +1,7 @@
+{
+  "artifact_kind": "illustrative_synthetic_example",
+  "citation_status": "not_citable_not_empirical_not_leaderboard_eligible",
+  "purpose": "Preview the analysis and paper-table pipeline without a model rollout.",
+  "source": "Manually constructed binary outcomes; no Harbor or Codex execution occurred.",
+  "real_result_location": "results/<immutable-run-id>/"
+}
